@@ -430,12 +430,18 @@ function App(){
    setFrLoading(true);setFrError('');
    const failures=[];let metroPayload=null;let wiki=[];
    try{
-    const metaResponse=await fetch('https://www.data.gouv.fr/api/1/datasets/recettes-de-chefs-pour-professionnels/');
-    if(!metaResponse.ok)throw new Error('Métadonnées METRO indisponibles');
-    const meta=await metaResponse.json();
-    const resource=(meta.resources||[]).find(item=>/metro_chef_recipes\.json/i.test((item.title||'')+' '+(item.url||'')));
-    if(!resource?.url)throw new Error('Fichier JSON METRO introuvable');
-    const dataResponse=await fetch(resource.url);if(!dataResponse.ok)throw new Error('Téléchargement des recettes METRO impossible');
+    let resourceUrl='';
+    try{
+     const metaResponse=await fetch('https://www.data.gouv.fr/api/1/datasets/recettes-de-chefs-pour-professionnels/');
+     if(!metaResponse.ok)throw new Error('Métadonnées indisponibles');
+     const meta=await metaResponse.json();
+     const resource=(meta.resources||[]).find(item=>/metro_chef_recipes\.json/i.test((item.title||'')+' '+(item.url||'')));
+     if(resource?.url)resourceUrl=resource.url;
+    }catch(error){console.warn('API data.gouv indisponible, essai du miroir public',error);}
+    if(!resourceUrl)resourceUrl='https://huggingface.co/datasets/METRO-France/recettes-de-chefs-pour-professionnels/resolve/main/metro_chef_recipes.json';
+    let dataResponse=await fetch(resourceUrl);
+    if(!dataResponse.ok&&resourceUrl.includes('data.gouv.fr'))dataResponse=await fetch('https://huggingface.co/datasets/METRO-France/recettes-de-chefs-pour-professionnels/resolve/main/metro_chef_recipes.json');
+    if(!dataResponse.ok)throw new Error('Téléchargement des recettes METRO impossible');
     metroPayload=await dataResponse.json();
    }catch(error){failures.push('Catalogue METRO : '+error.message);}
    try{
