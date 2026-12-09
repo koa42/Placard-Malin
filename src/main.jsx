@@ -4,6 +4,13 @@ import{supabase}from'./supabase';
 import{BrowserMultiFormatReader}from'@zxing/browser';
 import{PackagePlus,Refrigerator,Snowflake,ShoppingBasket,ChefHat,Search,LogOut,Trash2,Check,Clock,Leaf,Plus,Menu,X,Mail,ArrowRight,Scan,Keyboard,LoaderCircle}from'lucide-react';
 import'./style.css';
+
+class AppErrorBoundary extends React.Component{
+ constructor(props){super(props);this.state={failed:false}}
+ static getDerivedStateFromError(){return {failed:true}}
+ componentDidCatch(error){console.error('Placard Malin:',error)}
+ render(){if(this.state.failed)return <main className="login"><div className="login-card"><div className="brandmark">🥬</div><h1>Un petit souci est survenu.</h1><p className="muted">L’application a rencontré une erreur. Recharge la page pour reprendre.</p><button className="primary full" onClick={()=>window.location.reload()}>Recharger l’application</button></div></main>;return this.props.children}
+}
 function App(){
  const [session,setSession]=useState(null),[email,setEmail]=useState(''),[otp,setOtp]=useState(''),[codeSent,setCodeSent]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const [tab,setTab]=useState('stock'),[items,setItems]=useState([]),[lists,setLists]=useState([]),[household,setHousehold]=useState(null);
@@ -19,12 +26,13 @@ function App(){
  async function lookupBarcode(rawCode){
   const code=String(rawCode||'').replace(/[^0-9]/g,'');
   if(code.length<8){setScanStatus('Entre un code-barres valide (au moins 8 chiffres).');return}
+  if(lookingUp)return;
   setLookingUp(true);setScanStatus('Recherche du produit…');
   try{
-   const response=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,product_name_fr,brands,quantity,image_front_url');
+   const response=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,product_name_fr,brands,quantity,image_front_url',{headers:{'Accept':'application/json'}});
    if(!response.ok)throw new Error('Le service de recherche est momentanément indisponible.');
    const result=await response.json();
-   if(result.status!==1||!result.product){setScanStatus('Produit introuvable. Tu peux saisir son nom manuellement.');return}
+   if(result.status!==1||!result.product){setScanStatus('Produit non référencé. Tu peux saisir son nom dans le champ d’ajout de l’inventaire.');return}
    const product=result.product,productName=product.product_name_fr||product.product_name||'';
    if(!productName){setScanStatus('Code reconnu, mais le nom du produit est indisponible. Saisis-le manuellement.');return}
    const brand=product.brands?product.brands.split(',')[0].trim():'';
@@ -39,11 +47,11 @@ function App(){
   handledScanRef.current=false;
   setScanStatus('Autorise l’accès à la caméra et place le code-barres dans le cadre.');
   const reader=new BrowserMultiFormatReader();let active=true;
-  reader.decodeFromVideoDevice(undefined,videoRef.current,(result,error,controls)=>{
-   scannerRef.current=controls;
-   if(result&&!handledScanRef.current){handledScanRef.current=true;const code=result.getText();controls.stop();setBarcode(code);lookupBarcode(code)}
-  }).catch(()=>{if(active)setScanStatus('Caméra indisponible ou autorisation refusée. Tu peux saisir le code-barres ci-dessous.')});
-  return()=>{active=false;try{scannerRef.current?.stop()}catch{}reader.reset()};
+  try{reader.decodeFromVideoDevice(undefined,videoRef.current,(result,error,controls)=>{
+   if(controls)scannerRef.current=controls;
+   if(result&&!handledScanRef.current){handledScanRef.current=true;const code=result.getText();try{controls?.stop()}catch{}setBarcode(code);lookupBarcode(code)}
+  }).catch(()=>{if(active)setScanStatus('Caméra indisponible ou autorisation refusée. Tu peux saisir le code-barres ci-dessous.')})}catch(error){setScanStatus('Impossible de démarrer la caméra. Saisis le code-barres manuellement.')}
+  return()=>{active=false;try{scannerRef.current?.stop()}catch{}try{if(typeof reader.reset==='function')reader.reset()}catch{}};
  },[scanOpen]);
  async function addItem(e){e.preventDefault();if(!household||!name.trim())return;setBusy(true);const{data,error}=await supabase.from('pantry_items').insert({household_id:household.id,name:name.trim(),quantity:Number(qty)||1,unit,storage_location:place,best_before:date||null}).select().single();if(error)setNotice(error.message);else{setItems(v=>[...v,data]);setName('');setQty('1');setDate('')}setBusy(false)}
  async function removeItem(id){const{error}=await supabase.from('pantry_items').delete().eq('id',id);if(!error)setItems(v=>v.filter(x=>x.id!==id));else setNotice(error.message)}
@@ -62,4 +70,4 @@ function App(){
  {scanOpen&&<div className="scan-backdrop" role="dialog" aria-modal="true" aria-label="Scanner un produit"><div className="scan-modal"><div className="scan-modal-head"><div><p className="eyebrow">AJOUT RAPIDE</p><h2>Scanner un code-barres</h2></div><button className="icon-btn" onClick={()=>setScanOpen(false)} aria-label="Fermer"><X/></button></div><div className="camera-frame"><video ref={videoRef} muted playsInline/></div><p className="scan-status">{lookingUp?<><LoaderCircle className="spin" size={16}/> </>:null}{scanStatus}</p><div className="manual-scan"><label htmlFor="barcode-input"><Keyboard size={16}/> Ou saisir le code-barres</label><form onSubmit={e=>{e.preventDefault();lookupBarcode(barcode)}}><input id="barcode-input" inputMode="numeric" placeholder="Ex. : 3017620422003" value={barcode} onChange={e=>setBarcode(e.target.value.replace(/[^0-9]/g,'').slice(0,14))}/><button className="primary" disabled={lookingUp||barcode.length<8}>Rechercher</button></form></div><p className="scan-footnote">Recherche via Open Food Facts. Les informations peuvent être incomplètes ; vérifie toujours le produit et sa date sur l'emballage.</p></div></div>}
  <footer>Placard Malin · Fait avec bon sens et un peu de 🌱</footer></main></div>
 }
-createRoot(document.getElementById('root')).render(<App/>);
+createRoot(document.getElementById('root')).render(<AppErrorBoundary><App/></AppErrorBoundary>);
