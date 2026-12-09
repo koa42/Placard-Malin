@@ -21,3 +21,24 @@
 .spin{vertical-align:middle;animation:scan-spin 1s linear infinite}
 @keyframes scan-spin{to{transform:rotate(360deg)}}
 @media(max-width:700px){.scan-button{margin:12px 0 0;width:100%;justify-content:center}.scan-modal{padding:17px}.camera-frame{min-height:160px}}
+
+/* Suivi des dates de péremption */
+.expiry-panel{background:#fffaf1;border:1px solid #f0dfc4;border-radius:16px;padding:21px 23px;margin:-5px 0 22px}
+.expiry-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.expiry-heading .eyebrow{margin:0 0 5px;color:#a47742}
+.expiry-heading h2{margin:0 0 5px}
+.expiry-heading p:not(.eyebrow){font-size:11px;color:#8e806e;margin:0}
+.expiry-count{background:#f4e7d2;color:#8c602c;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:700;white-space:nowrap}
+.expiry-group{margin-top:15px}
+.expiry-group h3{font-size:12px;margin:0 0 7px;color:#78634b}
+.expiry-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #f1e8da}
+.expiry-row>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.expiry-row b{font-size:12px}
+.expiry-row small{font-size:10px;color:#918675}
+.expiry-pill{font-size:10px;font-weight:700;border-radius:20px;padding:6px 9px;white-space:nowrap;background:#eaf1e6;color:#47784a}
+.expiry-pill.expired{background:#f8e5e0;color:#b24f3d}
+.expiry-pill.urgent{background:#fbe8d9;color:#b66b2e}
+.expiry-pill.soon{background:#fff1d7;color:#9b762e}
+.food-info .urgent{color:#bd6b2e}
+.food-info .soon{color:#a17b32}
+@media(max-width:700px){.expiry-panel{padding:17px;margin:-4px 0 18px}.expiry-row{align-items:flex-start}.expiry-pill{font-size:9px}.expiry-heading{align-items:flex-start}}
