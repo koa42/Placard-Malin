@@ -447,7 +447,7 @@ function App(){
  useEffect(()=>{
   if(tab!=='recettes'||!session||!items.length)return;
   let cancelled=false;
-  const translations={oeuf:'eggs',oeufs:'eggs',lait:'milk',fromage:'cheese',chevre:'goat cheese',poulet:'chicken',boeuf:'beef',porc:'pork',thon:'tuna',saumon:'salmon',crevette:'shrimp',riz:'rice',pates:'pasta',tomate:'tomato',tomates:'tomato',oignon:'onion',ail:'garlic',carotte:'carrot',pommedeterre:'potato',courgette:'zucchini',poivron:'bell pepper',champignon:'mushroom',epinard:'spinach',brocoli:'broccoli',lentille:'lentils','pois chiche':'chickpeas',haricot:'beans',farine:'flour',beurre:'butter',creme:'cream',yaourt:'yogurt',pain:'bread',pomme:'apple',banane:'banana',citron:'lemon',avocat:'avocado',miel:'honey'};
+  const translations={oeuf:'eggs',oeufs:'eggs',lait:'milk',fromage:'cheese',chevre:'goat cheese',poulet:'chicken',boeuf:'beef',porc:'pork',thon:'tuna',saumon:'salmon',crevette:'shrimp',riz:'rice',pates:'pasta',tomate:'tomato',tomates:'tomato',oignon:'onion',ail:'garlic',carotte:'carrot',pommedeterre:'potato',courgette:'zucchini',poivron:'bell pepper',champignon:'mushroom',epinard:'spinach',brocoli:'broccoli',lentille:'lentils',poischiche:'chickpeas',haricot:'beans',farine:'flour',beurre:'butter',creme:'cream',yaourt:'yogurt',pain:'bread',pomme:'apple',banane:'banana',citron:'lemon',avocat:'avocado',miel:'honey'};
   const have=[...new Set(items.map(item=>{const key=normalizeFood(item.name).replace(/ /g,'');return translations[key]||null}).filter(Boolean))].slice(0,12);
   if(!have.length)return;
   async function findWithStock(){
