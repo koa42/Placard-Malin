@@ -663,3 +663,44 @@ footer{color:#89958a}
  .home-recipe-art{min-height:115px}
  .mobile-nav{left:9px;right:9px;bottom:max(8px,env(safe-area-inset-bottom));border-radius:17px}
 }
+
+
+/* Recherche de recettes Internet */
+.internet-recipes-panel{display:flex;flex-direction:column;gap:15px;margin-bottom:22px;border:1px solid #dfe9dc;background:linear-gradient(145deg,#fff 0%,#f7faf4 100%)}
+.internet-recipes-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.internet-recipes-heading h2{margin:5px 0 6px;color:#294533;font:800 21px Manrope,sans-serif;letter-spacing:-.5px}
+.internet-recipes-heading p:not(.eyebrow){max-width:620px;margin:0;color:#7e8a7e;font-size:12px;line-height:1.6}
+.internet-recipes-heading .primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:190px;white-space:nowrap}
+.internet-recipes-note{padding:10px 12px;border-radius:11px;background:#edf3e9;color:#627765;font-size:10px;line-height:1.5}
+.internet-recipes-error{margin:0;padding:11px 13px;border:1px solid #f0dfd4;border-radius:11px;background:#fff8f4;color:#a45e40;font-size:11px;line-height:1.5}
+.internet-results-summary{color:#607b63;font-size:11px;font-weight:800}
+.internet-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.internet-recipe-card{display:flex;min-width:0;overflow:hidden;border:1px solid #e6ebe2;border-radius:15px;background:#fff}
+.internet-recipe-card>img{width:122px;min-width:122px;object-fit:cover;background:#edf2e8}
+.internet-recipe-copy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;padding:13px;gap:8px}
+.internet-recipe-copy h3{margin:0;color:#304a37;font:800 14px Manrope,sans-serif;line-height:1.35}
+.internet-recipe-counts{display:flex;flex-wrap:wrap;gap:6px;color:#4f7956;font-size:9px;font-weight:800}
+.internet-recipe-counts span{padding:5px 7px;border-radius:20px;background:#edf4e9}
+.internet-recipe-counts .missing-count{background:#fbefe7;color:#a46645}
+.internet-recipe-copy p{margin:0;color:#8a7566;font-size:10px;line-height:1.5}
+.internet-recipe-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:3px}
+.internet-recipe-actions button{font-size:10px}
+.internet-recipe-actions .text-button{padding:7px 0}
+.internet-source-link{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+@keyframes pm-spin{to{transform:rotate(360deg)}}
+.spin{animation:pm-spin 1s linear infinite}
+@media(max-width:850px){.internet-results-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .internet-recipes-panel{padding:15px;margin-bottom:17px}
+ .internet-recipes-heading{align-items:stretch;flex-direction:column;gap:12px}
+ .internet-recipes-heading h2{font-size:17px}
+ .internet-recipes-heading p:not(.eyebrow){font-size:10px}
+ .internet-recipes-heading .primary{width:100%;min-height:42px}
+ .internet-recipe-card>img{width:94px;min-width:94px}
+ .internet-recipe-copy{padding:10px;gap:7px}
+ .internet-recipe-copy h3{font-size:12px}
+ .internet-recipe-counts{font-size:8px}
+ .internet-recipe-copy p{font-size:9px}
+ .internet-recipe-actions{gap:6px}
+ .internet-recipe-actions button{font-size:9px}
+}
