@@ -576,3 +576,90 @@ header h1{color:var(--pm-ink);letter-spacing:-1.7px}
  .mobile-nav button{min-height:35px}
  .content{padding-bottom:150px}
 }
+
+
+/* V2 VISUELLE — refonte transversale de l'espace connecté */
+:root{
+ --pm-ink:#20382c;--pm-green:#315f46;--pm-green-dark:#234b37;--pm-sage:#e8f0e5;
+ --pm-paper:#f6f7f1;--pm-line:#e4e9df;--pm-muted:#788579;--pm-orange:#d58b54;
+}
+body{background:var(--pm-paper);color:var(--pm-ink)}
+.app{background:linear-gradient(180deg,#f1f5ed 0,#f7f8f3 250px,#f7f8f3 100%);min-height:100vh}
+.sidebar{width:264px;padding:28px 19px;background:#203d30;border:0;color:#fff;box-shadow:8px 0 30px rgba(27,54,39,.08)}
+.brand{color:#fff;margin:0 0 48px 7px;font-size:20px;letter-spacing:-.6px}
+.brand span{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:#e8f1df;font-size:23px}
+.side-label{color:#a7c0aa;letter-spacing:1.8px;font-size:9px}
+.sidebar>button{color:#d2dfd2;padding:13px 14px;border-radius:12px;margin:3px 0;font-size:12px;transition:background .18s,transform .18s}
+.sidebar>button:hover{background:#ffffff14;transform:translateX(2px)}
+.sidebar>button.active{background:#e8f0e5;color:#244b36;box-shadow:0 5px 16px #0e261a30}
+.sidebar>button.active svg{color:#477a52}
+.sidebar-bottom{border-color:#ffffff26}
+.avatar{background:#dcebd7;color:#2b5b3e}
+.user-email,.logout{color:#d5e0d5}
+.content{margin-left:264px;max-width:none;padding:34px clamp(24px,4vw,68px) 60px}
+.content>header{max-width:1320px;margin:0 auto 27px;padding:18px 22px;background:#fff;border:1px solid #e7ece3;border-radius:18px;box-shadow:0 7px 25px rgba(38,63,43,.045)}
+.content>header .eyebrow{color:#78927a}
+.content>header h1{color:#203c2d;font-size:31px;letter-spacing:-1.3px}
+.household{background:#f1f5ed;border-color:#e4ebdf;color:#46664b}
+.public-return-button{border:1px solid #e1e9df;background:#fff;color:#54735a;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:700}
+.content> :not(header){max-width:1320px;margin-left:auto;margin-right:auto}
+.panel,.stat,.recipe-card,.day-card,.budget-card,.household-card{border-color:#e5ebe2;box-shadow:0 8px 26px rgba(38,63,43,.045)}
+.panel{border-radius:20px;padding:25px}
+.panel-title h2,.inventory-head h2{color:#294533}
+.round-icon{background:#e9f1e5;color:#477a50;border-radius:14px}
+.primary{background:#315f46;border-radius:11px;box-shadow:0 4px 10px rgba(49,95,70,.13)}
+.primary:hover{background:#234b37}
+.add-form input,.add-form select,.shopping form input,.search input,.recipe-filters input,.recipe-filters select{border-color:#e0e7dc;border-radius:11px;background:#fbfcf9;min-height:43px}
+.add-form input:focus,.add-form select:focus,.shopping form input:focus,.recipe-filters input:focus{outline:2px solid #b9d1b4;outline-offset:1px}
+.food{border-radius:15px;background:#fff;border-color:#e7ece4;padding:15px;transition:transform .16s,box-shadow .16s}
+.food:hover{transform:translateY(-2px);box-shadow:0 8px 20px #263e2b10}
+.food-icon{width:46px;height:46px;border-radius:14px;background:#eef3e9}
+.filters button{padding:9px 15px;border-radius:30px}
+.filters button.selected{background:#315f46;border-color:#315f46;color:#fff}
+.stats{gap:14px}
+.stat{border-radius:17px;padding:20px 21px}
+.stat b{color:#294b36}
+.stat.warning{background:#fffaf4;border-color:#f0e2d2}
+.expiry-panel{border-radius:19px;box-shadow:0 8px 24px #74552b0b}
+.recipe-card{border-radius:19px;padding:18px}
+.recipe-card-emoji{width:50px;height:50px;border-radius:15px;background:#edf3e8}
+.recipe-detail-button{border-radius:11px;background:#eaf2e6;color:#315f46}
+.shopping .list-item{padding:15px 9px;border-radius:11px}
+.list-item:nth-child(odd){background:#fbfcf9}
+.mobile-nav{background:rgba(255,255,255,.97);border:1px solid #e0e8df;box-shadow:0 12px 35px rgba(31,59,40,.18)}
+.mobile-nav button.active{background:#e7f0e5;color:#315f46}
+.home-dashboard{max-width:1320px}
+.welcome-hero{min-height:285px;border-radius:28px;background:radial-gradient(circle at 83% 18%,#739978 0,#477653 26%,transparent 27%),linear-gradient(115deg,#203f30,#3d704d 68%,#78966d);box-shadow:0 18px 42px rgba(34,75,49,.19)}
+.home-stat-card{border-radius:18px;border-color:#e4ebe1;padding:19px}
+.home-recipe-card{border-radius:18px;overflow:hidden}
+.home-recipe-art{height:145px}
+.home-shortcuts>button{border-radius:16px;transition:transform .16s,box-shadow .16s}
+.home-shortcuts>button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #263e2b10}
+.scan-modal{border-radius:22px}
+.recipe-modal{border-radius:22px}
+footer{color:#89958a}
+@media(max-width:1050px){.sidebar{width:220px}.content{margin-left:220px;padding:25px 20px}.content>header{padding:16px}}
+@media(max-width:700px){
+ .app{background:linear-gradient(180deg,#edf3e9 0,#f7f8f3 180px)}
+ .sidebar{position:relative;width:100%;min-height:58px;padding:10px 15px;background:#203d30;border:0}
+ .brand{margin:0;font-size:17px}
+ .brand span{width:34px;height:34px}
+ .content{margin:0;padding:14px 13px 150px}
+ .content>header{padding:15px 14px;margin-bottom:16px;border-radius:16px;align-items:flex-start}
+ .content>header h1{font-size:25px}
+ .content>header .eyebrow{font-size:8px}
+ .header-right{gap:5px}
+ .public-return-button{padding:7px 8px;font-size:9px}
+ .panel{padding:16px;border-radius:17px}
+ .stats{gap:7px}
+ .stat{padding:12px 9px;border-radius:14px}
+ .stat b{font-size:20px}
+ .food{padding:12px;border-radius:13px}
+ .food-icon{width:40px;height:40px}
+ .filters{overflow-x:auto;padding-bottom:4px}
+ .filters button{white-space:nowrap;flex-shrink:0}
+ .welcome-hero{min-height:245px;border-radius:20px}
+ .home-stat-card{padding:12px 9px}
+ .home-recipe-art{min-height:115px}
+ .mobile-nav{left:9px;right:9px;bottom:max(8px,env(safe-area-inset-bottom));border-radius:17px}
+}
