@@ -102,3 +102,71 @@
 .recipe-card{transition:transform .16s ease,box-shadow .16s ease}
 .recipe-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,50,20,.08)}
 @media(max-width:700px){.local-chef-points{gap:6px}.local-chef-points span{font-size:9px}}
+
+/* Navigation et espaces complets */
+.sidebar>button{font-size:12px}
+.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.mobile-nav button{min-width:0}
+.mobile-nav button span{font-size:9px}
+.global-notice{margin:0 0 16px}
+.food-actions{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.food-action{border:1px solid #dfe8d9;background:#f4f8f1;color:#4b7546;border-radius:8px;padding:7px 8px;font-size:10px;font-weight:650;white-space:nowrap}
+.food-action.waste{background:#fff5f0;border-color:#f1dfd5;color:#a95d43}
+.put-stock{border:1px solid #dce8d7;background:#f1f7ed;color:#47784a;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:700;white-space:nowrap}
+.recipe-filters{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:9px}
+.recipe-filters input,.recipe-filters select{min-width:0;border:1px solid #e5e7df;border-radius:9px;padding:11px 12px;background:#fff;color:#3c4439;font-size:12px}
+.recipe-filters button{border:1px solid #e5e7df;border-radius:9px;padding:9px 12px;background:#fff;color:#65715f;font-size:11px;display:flex;align-items:center;gap:6px}
+.recipe-filters button.selected{background:#edf4e8;border-color:#dbe8d5;color:#47784a}
+.recipe-card-actions{display:flex;align-items:center;gap:8px;margin-top:12px}
+.recipe-card-actions .recipe-detail-button{margin-top:0;flex:1}
+.favorite-button{width:37px;height:37px;border:1px solid #e5e9e1;background:#fff;border-radius:9px;color:#a1a99a;display:grid;place-items:center}
+.favorite-button.is-favorite{background:#fff3e8;border-color:#f1dfcc;color:#c47b3c}
+.meal-planner,.budget-page,.household-page{display:flex;flex-direction:column;gap:17px}
+.week-controls{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border:1px solid #e9eae1;border-radius:13px;padding:10px}
+.week-controls b{font-size:13px;min-width:190px;text-align:center}
+.week-controls .text-button{margin:0}
+.plan-form{display:grid;grid-template-columns:1fr 1fr 1.5fr .7fr auto;gap:10px;align-items:end}
+.plan-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#66715f}
+.plan-form input,.plan-form select,.expense-form input,.join-form input{min-width:0;width:100%;border:1px solid #e5e7df;border-radius:9px;padding:11px 10px;background:#fff;color:#3c4439;font-size:12px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(190px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.day-card{background:#fff;border:1px solid #e9eae1;border-radius:13px;padding:12px;min-width:190px}
+.day-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #edf0e9;text-transform:capitalize}
+.day-heading b{font-size:12px}.day-heading span{font-size:10px;color:#8b9485}
+.day-meal{padding:10px 0;border-bottom:1px solid #f0f1ec;display:flex;flex-direction:column;gap:6px}
+.day-meal:last-child{border-bottom:0}
+.day-meal>small{font-size:10px;font-weight:700;color:#75816f}
+.meal-empty{font-size:10px;color:#b0b6aa;font-style:italic}
+.planned-meal{display:flex;align-items:center;justify-content:space-between;gap:5px;background:#f3f7ef;border-radius:8px;padding:7px}
+.planned-meal span{font-size:10px;line-height:1.4;color:#52694c}
+.planned-meal .icon-btn{padding:3px}
+.budget-summary{background:#fff7ed;border:1px solid #f0e2d0;border-radius:14px;padding:16px}
+.budget-summary>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.budget-summary span{font-size:12px;color:#896d4b}.budget-summary b{font:800 22px Manrope;color:#a76b32}
+.budget-summary p{margin:7px 0 0;color:#9b896f;font-size:10px;line-height:1.5}
+.expense-form{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px}
+.expense-row,.invite-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f1ec}
+.expense-row>div,.invite-row>div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.expense-row b,.invite-row b{font-size:12px}.expense-row small,.invite-row small{font-size:10px;color:#92998d}
+.expense-row strong{font-size:13px;color:#4b7044}
+.invite-row{margin-top:12px}
+.secondary{border:1px solid #dce5d7;background:#f3f8ef;color:#466b40;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:650;display:inline-flex;align-items:center;gap:6px}
+.household-page h3{font-size:14px;margin:12px 0 7px}
+.join-form{display:flex;gap:9px;margin-top:12px}
+@media(max-width:1050px){.plan-form{grid-template-columns:1fr 1fr}.plan-form button{grid-column:span 2}.expense-form{grid-template-columns:1fr 1fr}.expense-form button{grid-column:span 2}}
+@media(max-width:700px){
+ .mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr));left:5px;right:5px;gap:0;padding:5px 3px}
+ .mobile-nav button{padding:7px 1px 6px;gap:3px}
+ .mobile-nav button span{font-size:8px}
+ .food-actions{flex-wrap:wrap;justify-content:flex-end}
+ .food-action{padding:6px 7px;font-size:9px}
+ .recipe-filters{grid-template-columns:1fr 1fr}
+ .recipe-filters input{grid-column:span 2}
+ .plan-form{grid-template-columns:1fr 1fr}
+ .plan-form button{grid-column:span 2}
+ .week-controls{gap:5px}.week-controls b{min-width:0;font-size:11px}
+ .expense-form{grid-template-columns:1fr 1fr}
+ .expense-form input:first-child{grid-column:span 2}
+ .expense-form button{grid-column:span 2}
+ .invite-row{align-items:flex-start}
+ .put-stock{font-size:9px;padding:6px}
+}
