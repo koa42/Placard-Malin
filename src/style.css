@@ -73,3 +73,22 @@
 .recipe-modal>p{font-size:12px;color:#788272}
 .recipe-tip{background:#f2f6ed;padding:12px;border-radius:10px;line-height:1.5}
 @media(max-width:700px){.recipe-grid{grid-template-columns:1fr}.recipes-intro{padding:17px;align-items:flex-start}.recipes-intro h2{font-size:18px}.recipe-toolbar{align-items:flex-start}.recipe-card{padding:15px}}
+
+
+/* Navigation mobile toujours accessible */
+.mobile-nav{display:none}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.list-item-label{display:flex;align-items:center;gap:11px;flex:1;min-width:0;cursor:pointer}
+.list-item-label span{overflow-wrap:anywhere}
+.list-delete{border:0;background:#fff0ed;color:#b85b4b;border-radius:9px;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0}
+.list-delete:hover{background:#f9ded8}
+.recipe-description{font-size:11px;line-height:1.55;color:#7e8878;margin:8px 0 0}
+.recipe-modal-description{font-size:12px;line-height:1.5;color:#788272;margin:6px 0 0}
+@media(max-width:700px){
+ .mobile-nav{position:fixed;z-index:40;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px;background:#fff;border:1px solid #e8eadf;border-radius:17px;box-shadow:0 8px 30px rgba(30,45,20,.14)}
+ .mobile-nav button{border:0;background:transparent;color:#7a8474;border-radius:11px;padding:8px 3px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600}
+ .mobile-nav button.active{background:#edf4e9;color:#3f7043}
+ .content{padding-bottom:105px}
+ .list-item{padding:10px 0}
+ .list-delete{width:34px;height:34px}
+}
