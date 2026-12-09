@@ -665,3 +665,36 @@ footer{color:#89958a}
 }
 
 
+
+
+/* Bibliothèque gratuite Forkue */
+.forkue-library{margin-top:24px;padding:24px}
+.forkue-library-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.forkue-library-heading>div{display:flex;align-items:flex-start;gap:14px}
+.forkue-library-icon{width:44px;height:44px;display:grid;place-items:center;background:#edf3e9;border-radius:13px;font-size:23px;flex-shrink:0}
+.forkue-library-heading .eyebrow{margin:2px 0 5px}
+.forkue-library-heading h2{margin:0 0 6px}
+.forkue-library-heading p:not(.eyebrow){font-size:12px;color:#899184;margin:0;line-height:1.55}
+.forkue-free-badge{background:#edf3e9;color:#3e7041;border-radius:30px;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.7px;white-space:nowrap}
+.forkue-library-meta{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0;padding:13px 0;border-top:1px solid #eef0e9;border-bottom:1px solid #eef0e9}
+.forkue-library-meta span{font-size:11px;color:#697466;background:#f7f8f3;padding:7px 10px;border-radius:20px}
+.forkue-results-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 0 12px}
+.forkue-results-heading b{font:700 13px Manrope;color:#354332}
+.forkue-results-heading small{font-size:10px;color:#8b9387}
+.forkue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.forkue-card{min-width:0;border:1px solid #eceee7;border-radius:13px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.forkue-card-image{height:115px;background:#f1f3eb;display:grid;place-items:center;position:relative;overflow:hidden}
+.forkue-card-image>span{font-size:36px}
+.forkue-card-image img{width:100%;height:100%;object-fit:cover}
+.forkue-card-image small{position:absolute;right:8px;bottom:8px;background:#fffE;color:#4d5948;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:700}
+.forkue-card-copy{padding:12px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.forkue-card-copy h3{font:700 13px Manrope;line-height:1.35;margin:0 0 5px;color:#30392e}
+.forkue-card-copy p{font-size:10px;color:#899184;margin:0 0 12px}
+.forkue-card-copy button{border:0;background:#edf3e9;color:#3e7041;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:700;display:flex;align-items:center;gap:5px;margin-top:auto}
+.forkue-card-copy a{font-size:10px;color:#74806e;margin-top:10px;text-decoration:underline}
+.forkue-status{font-size:12px;color:#818a7d;padding:18px 4px;margin:0}
+.forkue-error{font-size:12px;color:#a34e3c;background:#fff4ef;border-radius:9px;padding:12px;line-height:1.5}
+.forkue-footnote{font-size:10px;line-height:1.55;color:#899184;margin:14px 0 0}
+.forkue-source-link{text-decoration:none;margin-top:18px}
+@media(max-width:900px){.forkue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.forkue-library{padding:17px}.forkue-library-heading{gap:8px}.forkue-library-heading>div{gap:10px}.forkue-library-heading h2{font-size:16px}.forkue-free-badge{font-size:9px;padding:6px 8px}.forkue-library-meta{gap:6px}.forkue-library-meta span{font-size:10px}.forkue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.forkue-card-image{height:95px}.forkue-card-copy{padding:9px}.forkue-card-copy h3{font-size:11px}.forkue-card-copy p{font-size:9px}.forkue-card-copy button{font-size:9px;padding:7px 8px}.forkue-card-copy a{font-size:9px}.forkue-results-heading{align-items:flex-start;flex-direction:column;gap:4px}}
