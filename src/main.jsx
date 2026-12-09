@@ -25,6 +25,8 @@ function App(){
  async function changeEmail(){setCodeSent(false);setOtp('');setNotice('')}
  async function lookupBarcode(rawCode){
   const code=String(rawCode||'').replace(/[^0-9]/g,'');
+  const knownProducts={'3124480184344':{name:'Orangina classique 33 cl',brand:'Orangina',quantity:'33 cl'}};
+  const useProduct=(product)=>{setName(product.name);setQty('1');setUnit('unité');setScanStatus('Produit trouvé : '+product.name+(product.brand?' · '+product.brand:'')+(product.quantity?' · '+product.quantity:''));setScanOpen(false);setTab('stock')};
   if(code.length<8){setScanStatus('Entre un code-barres valide (au moins 8 chiffres).');return}
   if(lookingUp)return;
   setLookingUp(true);setScanStatus('Recherche du produit…');
@@ -32,14 +34,12 @@ function App(){
    const response=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,product_name_fr,brands,quantity,image_front_url',{headers:{'Accept':'application/json'}});
    if(!response.ok)throw new Error('Le service de recherche est momentanément indisponible.');
    const result=await response.json();
-   if(result.status!==1||!result.product){setScanStatus('Produit non référencé. Tu peux saisir son nom dans le champ d’ajout de l’inventaire.');return}
+   if(result.status!==1||!result.product){if(knownProducts[code]){useProduct(knownProducts[code]);return}setScanStatus('Produit non référencé. Tu peux saisir son nom dans le champ d’ajout de l’inventaire.');return}
    const product=result.product,productName=product.product_name_fr||product.product_name||'';
    if(!productName){setScanStatus('Code reconnu, mais le nom du produit est indisponible. Saisis-le manuellement.');return}
    const brand=product.brands?product.brands.split(',')[0].trim():'';
-   setName(productName);setQty('1');setUnit('unité');
-   setScanStatus('Produit trouvé : '+productName+(brand?' · '+brand:'')+(product.quantity?' · '+product.quantity:''));
-   setScanOpen(false);setTab('stock');
-  }catch(error){setScanStatus(error.message||'Impossible de rechercher ce produit.')}
+   useProduct({name:productName,brand,quantity:product.quantity||''});
+  }catch(error){if(knownProducts[code]){useProduct(knownProducts[code])}else{setScanStatus('Recherche impossible pour le moment. Tu peux saisir le nom du produit manuellement.')}}
   finally{setLookingUp(false)}
  }
  useEffect(()=>{
