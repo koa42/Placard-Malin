@@ -92,3 +92,31 @@
  .list-item{padding:10px 0}
  .list-delete{width:34px;height:34px}
 }
+
+
+/* Assistant IA culinaire */
+.ai-chef-panel{margin:22px 0;border:1px solid #dfe9d8;background:linear-gradient(145deg,#fff 0%,#f7fbf4 100%)}
+.ai-question-form{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+.ai-question-form textarea{width:100%;min-height:76px;resize:vertical;border:1px solid #dfe5dc;border-radius:12px;padding:13px;font:inherit;font-size:13px;background:#fff;color:inherit}
+.ai-question-form .primary{align-self:stretch;white-space:normal;max-width:190px}
+.ai-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.ai-actions .secondary,.ai-recipe-card .secondary{border:1px solid #dce5d7;background:#f3f8ef;color:#466b40;border-radius:10px;padding:10px 13px;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.ai-actions button:disabled{opacity:.55;cursor:not-allowed}
+.ai-result{margin-top:18px}
+.ai-intro{font-weight:650;color:#426b43}
+.ai-answer{background:#f1f6ed;padding:13px;border-radius:12px;line-height:1.6;font-size:13px}
+.ai-recipe-card{background:#fff;border:1px solid #e5e9e1;border-radius:14px;padding:16px;margin-top:14px}
+.ai-recipe-card h3{margin:3px 0 5px;font-size:18px}
+.ai-recipe-card h4{margin:16px 0 7px;font-size:13px}
+.ai-recipe-card p,.ai-recipe-card li{font-size:13px;line-height:1.6}
+.ai-recipe-card ul,.ai-recipe-card ol{padding-left:22px}
+.ai-available{color:#4d824d;font-weight:650;margin-left:5px}
+.ai-missing{color:#a76b32;font-weight:650;margin-left:5px}
+.ai-recipe-card .recipe-tip{background:#f7f8ef;border-radius:10px;padding:10px}
+@media(max-width:700px){
+ .ai-question-form{grid-template-columns:1fr}
+ .ai-question-form .primary{max-width:none;min-height:44px}
+ .ai-actions{justify-content:stretch}
+ .ai-actions button{width:100%}
+ .ai-recipe-card{padding:13px}
+}
