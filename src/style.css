@@ -462,3 +462,12 @@ header h1{color:var(--pm-ink);letter-spacing:-1.7px}
  .public-site .public-hero h1{letter-spacing:-2px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+@media(max-width:700px){
+ .mobile-nav{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:3px;padding:6px;left:9px;right:9px;bottom:max(8px,env(safe-area-inset-bottom));border-radius:17px}
+ .mobile-nav button{min-height:38px;padding:5px 3px;gap:3px}
+ .mobile-nav button svg{width:17px;height:17px}
+ .mobile-nav button span{font-size:9px;line-height:1.15}
+ .content{padding-bottom:150px}
+}
