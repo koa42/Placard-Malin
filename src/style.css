@@ -220,7 +220,7 @@
 .public-recipe-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .public-recipe-card{min-width:0;background:#fff;border:1px solid #e8ecdf;border-radius:16px;overflow:hidden;transition:transform .18s,box-shadow .18s}
 .public-recipe-card:hover{transform:translateY(-3px);box-shadow:0 13px 30px #31422a12}
-.public-recipe-open{width:100%;height:100%;border:0;background:transparent;padding:0;text-align:left;color:inherit;display:flex;flex-direction:column}
+.public-recipe-open{width:100%;height:100%;border:0;background:transparent;padding:0;text-align:left;text-decoration:none;color:inherit;display:flex;flex-direction:column}
 .public-recipe-art{height:142px;position:relative;display:grid;place-items:center;overflow:hidden}
 .public-recipe-art:before,.public-recipe-art:after{content:'';position:absolute;border:1px solid #ffffff80;border-radius:50%;width:145px;height:145px}
 .public-recipe-art:after{width:105px;height:105px}
