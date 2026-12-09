@@ -508,9 +508,9 @@ function App(){
    const ingredients=(details.ingredients||[]).map(x=>x.name);
    const missing=ingredients.filter(name=>missingNames.some(m=>m===normalizeFood(name)||m.includes(normalizeFood(name))||normalizeFood(name).includes(m)));
    const matched=ingredients.filter(name=>!missing.includes(name));
-   const externalAmounts=Object.fromEntries((details.ingredients||[]).map(x=>[x.name,x.original||[x.amount,x.unit].filter(Boolean).join(' ')]));
+   const externalAmounts=Object.fromEntries((details.ingredients||[]).map(x=>[x.name,{amount:x.amount,unit:x.unit,original:x.original}]));
    setRecipeServings(Math.max(1,Number(details.servings)||2));
-   setSelectedRecipe({id:'spoonacular-'+recipe.id,name:details.title||recipe.title,emoji:'🌍',time:details.readyInMinutes||recipe.readyInMinutes||30,score:ingredients.length?Math.round(matched.length/ingredients.length*100):0,description:details.summary||'Recette trouvée sur Internet.',ingredients,matched,missing,optional:[],steps:details.steps?.length?details.steps:['Consulte la recette complète sur le site source.'],tip:'Recette issue de Spoonacular. Vérifie les quantités, les allergènes et les consignes sur la source.',externalAmounts,sourceUrl:details.sourceUrl,external:true});
+   setSelectedRecipe({id:'spoonacular-'+recipe.id,name:details.title||recipe.title,emoji:'🌍',time:details.readyInMinutes||recipe.readyInMinutes||30,score:ingredients.length?Math.round(matched.length/ingredients.length*100):0,description:details.summary||'Recette trouvée sur Internet.',baseServings:Math.max(1,Number(details.servings)||2),ingredients,matched,missing,optional:[],steps:details.steps?.length?details.steps:['Consulte la recette complète sur le site source.'],tip:'Recette issue de Spoonacular. Vérifie les quantités, les allergènes et les consignes sur la source.',externalAmounts,sourceUrl:details.sourceUrl,external:true});
   }catch(error){console.error('Détail recette impossible:',error);setInternetError(error.message||'Impossible de charger cette recette.')}
   finally{setInternetDetailsLoading(false)}
  }
