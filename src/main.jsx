@@ -65,6 +65,10 @@ const RECIPE_BOOK=[
 
 ];
 const FOOD_ALIASES={
+ 'feuille de brick':['feuilles de brick','brick','feuille brick','feuilles brick'],
+ 'chèvre':['fromage de chèvre','buche de chevre','bûche de chèvre','chèvre frais'],
+ 'miel':['miel liquide','miel toutes fleurs','miel d’acacia'],
+ 'fromage de chèvre':['chèvre','buche de chevre','bûche de chèvre'],
  'sauce algérienne':['sauce algerienne','sauce algerienne piquante','sauce algérienne douce','sauce algérienne flacon'],
  'tortilla':['wrap','galette de blé','galettes de blé','tortillas'],
  'pain pita':['pain kebab','pain dürüm','pain durum','pain libanais','pita'],
@@ -112,7 +116,7 @@ function generatePantryRecipes(items){
  const generated=[];
  // Les associations sont des modèles culinaires : elles assemblent les aliments réellement présents.
  if(has('feuille de brick','feuilles de brick','brick')&&has('chèvre','fromage de chèvre')&&has('miel'))
-  add('bricks-chevre-miel','Bricks chèvre-miel','🧀',20,['feuille de brick','chèvre','miel'],['œuf','salade'],['Dépose du chèvre et un filet de miel au centre de chaque feuille de brick.','Replie les feuilles en triangles ou en petits paquets.','Fais dorer à la poêle avec un peu d’huile, 2 à 3 minutes de chaque côté, ou au four à _string.'.replace('_string','190 °C pendant 10 à 12 minutes.').replace('à la poêle avec un peu d’huile, 2 à 3 minutes de chaque côté, ou au four à 190 °C pendant 10 à 12 minutes.','à la poêle avec un peu d’huile, 2 à 3 minutes de chaque côté, ou au four à 190 °C pendant 10 à 12 minutes.')], 'Ajoute quelques noix si tu en as.');
+  add('bricks-chevre-miel','Bricks chèvre-miel','🧀',20,['feuille de brick','chèvre','miel'],['œuf','salade'],['Dépose du chèvre et un filet de miel au centre de chaque feuille de brick.','Replie les feuilles en triangles ou en petits paquets.','Fais dorer à la poêle avec un peu d’huile, 2 à 3 minutes de chaque côté, ou au four à 190 °C pendant 10 à 12 minutes.'], 'Ajoute quelques noix si tu en as.');
  if(has('feuille de brick','feuilles de brick','brick')&&has('œuf')&&has('thon'))
   add('bricks-thon-oeuf','Bricks thon-œuf','🥟',20,['feuille de brick','œuf','thon'],['oignon','persil','fromage'],['Écrase le thon avec l’œuf et les ingrédients facultatifs.','Garnis les feuilles de brick et replie-les.','Fais dorer à la poêle jusqu’à ce que la brick soit croustillante et l’œuf bien cuit.'],'Égoutte bien le thon avant de garnir.');
  if(has('feuille de brick','feuilles de brick','brick')&&has('pomme de terre')&&has('œuf'))
