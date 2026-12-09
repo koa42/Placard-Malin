@@ -698,3 +698,6 @@ footer{color:#89958a}
 .forkue-source-link{text-decoration:none;margin-top:18px}
 @media(max-width:900px){.forkue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.forkue-library{padding:17px}.forkue-library-heading{gap:8px}.forkue-library-heading>div{gap:10px}.forkue-library-heading h2{font-size:16px}.forkue-free-badge{font-size:9px;padding:6px 8px}.forkue-library-meta{gap:6px}.forkue-library-meta span{font-size:10px}.forkue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.forkue-card-image{height:95px}.forkue-card-copy{padding:9px}.forkue-card-copy h3{font-size:11px}.forkue-card-copy p{font-size:9px}.forkue-card-copy button{font-size:9px;padding:7px 8px}.forkue-card-copy a{font-size:9px}.forkue-results-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+
+.forkue-more{display:block;width:100%;margin:16px 0 0;padding:11px 14px;border:1px solid #dfe8d9;border-radius:10px;background:#f7faf4;color:#3e7041;font-size:11px;font-weight:700}
+.forkue-more:hover{background:#edf3e9}
