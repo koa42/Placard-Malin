@@ -1,11 +1,11 @@
 {
-  "name": "Placard Malin",
-  "short_name": "Placard",
-  "start_url": "/Placard-Malin/",
+  "name": "Placard Malin — Application familiale",
+  "short_name": "Placard Malin",
+  "start_url": "/Placard-Malin/?app=1",
   "scope": "/Placard-Malin/",
   "display": "standalone",
-  "background_color": "#f5f4ed",
-  "theme_color": "#f5f4ed",
+  "background_color": "#f8f8f2",
+  "theme_color": "#f8f8f2",
   "lang": "fr",
   "icons": [
     {
