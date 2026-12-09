@@ -17,6 +17,22 @@ function App(){
  const [name,setName]=useState(''),[qty,setQty]=useState('1'),[unit,setUnit]=useState('unité'),[place,setPlace]=useState('pantry'),[date,setDate]=useState(''),[filter,setFilter]=useState('all'),[search,setSearch]=useState('');
  const [scanOpen,setScanOpen]=useState(false),[barcode,setBarcode]=useState(''),[scanStatus,setScanStatus]=useState(''),[lookingUp,setLookingUp]=useState(false);
  const videoRef=useRef(null),scannerRef=useRef(null),handledScanRef=useRef(false);
+ useEffect(()=>{
+  if(!('serviceWorker' in navigator))return;
+  let refreshing=false;
+  const onControllerChange=()=>{if(!refreshing){refreshing=true;window.location.reload()}};
+  navigator.serviceWorker.addEventListener('controllerchange',onControllerChange);
+  navigator.serviceWorker.register(import.meta.env.BASE_URL+'sw.js',{updateViaCache:'none'}).then(reg=>{
+   reg.update().catch(()=>{});
+   reg.addEventListener('updatefound',()=>{
+    const worker=reg.installing;
+    if(worker)worker.addEventListener('statechange',()=>{
+     if(worker.state==='installed'&&navigator.serviceWorker.controller)worker.postMessage({type:'SKIP_WAITING'});
+    });
+   });
+  }).catch(error=>console.warn('Mise à jour automatique indisponible :',error));
+  return()=>navigator.serviceWorker.removeEventListener('controllerchange',onControllerChange);
+ },[]);
  useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const{data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
  useEffect(()=>{if(session)load()},[session]);
  async function load(){let{data:hs}=await supabase.from('household_members').select('household_id,households(id,name)').eq('user_id',session.user.id).limit(1).maybeSingle();let hid=hs?.household_id;if(!hid){const{data:h}=await supabase.from('households').insert({name:'Mon foyer',created_by:session.user.id}).select().single();if(h){await supabase.from('household_members').insert({household_id:h.id,user_id:session.user.id,role:'owner'});hid=h.id;}}if(hid){setHousehold(hs?.households||{id:hid,name:'Mon foyer'});const{data}=await supabase.from('pantry_items').select('*').eq('household_id',hid).order('best_before',{ascending:true});setItems(data||[]);const{data:l}=await supabase.from('shopping_lists').select('id,title,shopping_items(*)').eq('household_id',hid).eq('is_archived',false);setLists(l||[])}}
