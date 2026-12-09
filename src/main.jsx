@@ -15,7 +15,7 @@ function dateOnly(value){if(!value)return null;const [y,m,d]=value.split('-').ma
 function expiryInfo(value){const date=dateOnly(value);if(!date)return null;const today=new Date();today.setHours(0,0,0,0);const days=Math.round((date-today)/86400000);if(days<0)return{days,label:'Date dépassée',className:'expired'};if(days===0)return{days,label:"À consommer aujourd’hui",className:'urgent'};if(days<=3)return{days,label:'Dans '+days+' jour'+(days>1?'s':''),className:'urgent'};if(days<=7)return{days,label:'Dans '+days+' jours',className:'soon'};return{days,label:'Dans '+days+' jours',className:'date'}}
 const RECIPE_BOOK=[
  {id:'omelette',name:'Omelette anti-gaspi',emoji:'🍳',time:12,ingredients:['œuf','fromage','tomate','oignon'],optional:['herbes','lait'],steps:['Bats les œufs avec un peu de sel et de poivre.','Fais revenir les légumes coupés en petits morceaux.','Verse les œufs, ajoute le fromage et laisse cuire doucement.'],tip:'Parfaite pour utiliser les œufs et les légumes qui attendent.'},
- {id:'pasta-tomato',name:'Pâtes tomates & fromage',emoji:'🍝',time:20,ingredients:['pâte','tomate','fromage'],optional:['oignon','ail','crème'],steps:['Fais cuire les pâtes dans de l’eau bouillante.','Fais revenir les tomates avec l’oignon ou l’ail.','Mélange avec les pâtes et ajoute le fromage.'],tip:'Une recette simple avec les basiques du placard.'},
+ {id:'pasta-tomato',name:'Pâtes tomates & fromage',emoji:'🍝',time:20,ingredients:['pâtes','tomate','fromage'],optional:['oignon','ail','crème'],steps:['Fais cuire les pâtes dans de l’eau bouillante.','Fais revenir les tomates avec l’oignon ou l’ail.','Mélange avec les pâtes et ajoute le fromage.'],tip:'Une recette simple avec les basiques du placard.'},
  {id:'quiche',name:'Quiche vide-frigo',emoji:'🥧',time:35,ingredients:['œuf','lait','fromage','pâte brisée'],optional:['jambon','tomate','courgette','crème'],steps:['Préchauffe le four à 180 °C.','Mélange les œufs, le lait et le fromage.','Ajoute les restes coupés, verse sur la pâte et enfourne 30 minutes.'],tip:'Remplace les légumes selon ce qu’il reste dans ton frigo.'},
  {id:'fried-rice',name:'Riz sauté aux légumes',emoji:'🍚',time:18,ingredients:['riz','œuf','carotte','oignon'],optional:['petits pois','soja','poivron'],steps:['Fais cuire le riz (ou utilise un reste déjà cuit).','Fais revenir les légumes coupés en dés.','Ajoute le riz puis l’œuf battu et mélange jusqu’à cuisson.'],tip:'Idéal pour transformer un reste de riz en repas.'},
  {id:'gratin',name:'Gratin fondant',emoji:'🧀',time:40,ingredients:['pomme de terre','fromage','crème'],optional:['lait','oignon','jambon'],steps:['Préchauffe le four à 190 °C.','Coupe les pommes de terre en fines rondelles.','Dispose dans un plat, ajoute la crème et le fromage puis cuis 35 minutes.'],tip:'Tu peux remplacer les pommes de terre par des pâtes ou des légumes.'},
@@ -48,7 +48,7 @@ const RECIPE_BOOK=[
 ];
 const FOOD_ALIASES={
  'œuf':['oeuf','œufs','oeufs'],
- 'pâtes':['pâte','pates','pate','spaghetti','penne','tagliatelles','macaroni','fusilli','nouilles'],
+ 'pâtes':['spaghetti','penne','tagliatelles','macaroni','fusilli','nouilles'],
  'pâte à pizza':['pate a pizza','pâte pizza','fond de pizza','pizza dough'],
  'pâte brisée':['pate brisee','fond de tarte','pâte à tarte'],
  'pomme de terre':['pommes de terre','patate','patates'],
