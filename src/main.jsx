@@ -404,11 +404,10 @@ function App(){
  const [recipeCount,setRecipeCount]=useState(12),[selectedRecipe,setSelectedRecipe]=useState(null),[recipeServings,setRecipeServings]=useState(2),
  [mealPlans,setMealPlans]=useState([]),[favorites,setFavorites]=useState([]),[expenses,setExpenses]=useState([]),[movements,setMovements]=useState([]),[invites,setInvites]=useState([]),[memberCount,setMemberCount]=useState(1),
  [weekOffset,setWeekOffset]=useState(0),[planDate,setPlanDate]=useState(todayISO()),[planMeal,setPlanMeal]=useState('dinner'),[planRecipe,setPlanRecipe]=useState(''),[planServings,setPlanServings]=useState(2),
- [recipeSearch,setRecipeSearch]=useState(''),[onlyFavorites,setOnlyFavorites]=useState(false),[maxRecipeTime,setMaxRecipeTime]=useState('all'),
+ [recipeSearch,setRecipeSearch]=useState(''),[onlyFavorites,setOnlyFavorites]=useState(false),[maxRecipeTime,setMaxRecipeTime]=useState('all');
  const [forkueRecipes,setForkueRecipes]=useState([]),[forkueSuggestions,setForkueSuggestions]=useState([]),[forkueLoading,setForkueLoading]=useState(false),[forkueError,setForkueError]=useState(''),[forkueLoaded,setForkueLoaded]=useState(false),[forkueSelected,setForkueSelected]=useState(null),[forkueDetailLoading,setForkueDetailLoading]=useState(false);
  const [forkueCount,setForkueCount]=useState(24);
- 
- [price,setPrice]=useState(''),[expenseDescription,setExpenseDescription]=useState(''),[expenseAmount,setExpenseAmount]=useState(''),[expenseDate,setExpenseDate]=useState(todayISO()),[joinCode,setJoinCode]=useState('');
+ const [price,setPrice]=useState(''),[expenseDescription,setExpenseDescription]=useState(''),[expenseAmount,setExpenseAmount]=useState(''),[expenseDate,setExpenseDate]=useState(todayISO()),[joinCode,setJoinCode]=useState('');
  const [scanOpen,setScanOpen]=useState(false),[barcode,setBarcode]=useState(''),[scanStatus,setScanStatus]=useState(''),[lookingUp,setLookingUp]=useState(false);
  const videoRef=useRef(null),scannerRef=useRef(null),handledScanRef=useRef(false);
  useEffect(()=>{
