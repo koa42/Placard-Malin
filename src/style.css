@@ -42,3 +42,34 @@
 .food-info .urgent{color:#bd6b2e}
 .food-info .soon{color:#a17b32}
 @media(max-width:700px){.expiry-panel{padding:17px;margin:-4px 0 18px}.expiry-row{align-items:flex-start}.expiry-pill{font-size:9px}.expiry-heading{align-items:flex-start}}
+
+/* Assistant recettes anti-gaspi */
+.recipes-page{display:flex;flex-direction:column;gap:18px}
+.recipes-intro{display:flex;align-items:center;gap:18px;background:#f2f6ed;border:1px solid #e0ead8;border-radius:18px;padding:22px}
+.recipes-intro .recipe-emoji{font-size:38px;flex-shrink:0}
+.recipes-intro h2{margin:0 0 6px;font-size:21px}
+.recipes-intro p:not(.eyebrow){margin:0;color:#77816f;font-size:12px;line-height:1.6}
+.recipe-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#77816f;font-size:12px}
+.recipe-toolbar .primary{padding:9px 13px;font-size:11px}
+.recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.recipe-card{background:#fff;border:1px solid #eceee8;border-radius:16px;padding:17px;box-shadow:0 4px 16px rgba(30,50,20,.035);min-width:0}
+.recipe-card-top{display:flex;align-items:center;gap:11px}
+.recipe-card-emoji{width:44px;height:44px;border-radius:13px;background:#f5f6ef;display:grid;place-items:center;font-size:25px;flex-shrink:0}
+.recipe-card-top h3{margin:0 0 4px;font-size:14px}
+.recipe-card-top small{font-size:10px;color:#899184}
+.recipe-priority{margin-left:auto;background:#fff0d9;color:#a46d24;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:700;white-space:nowrap}
+.recipe-progress{height:5px;background:#edf0e9;border-radius:8px;margin:14px 0 11px;overflow:hidden}
+.recipe-progress span{display:block;height:100%;background:#83a875;border-radius:8px}
+.recipe-ingredients,.recipe-missing{font-size:11px;color:#727b6c;line-height:1.5;margin:6px 0}
+.recipe-ingredients b{color:#485342}
+.recipe-missing{color:#a46d24}
+.recipe-missing b{color:#a46d24}
+.recipe-detail-button{border:0;background:#f0f5eb;color:#54764a;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:7px;margin-top:12px;cursor:pointer}
+.recipe-detail-button:hover{background:#e5efdc}
+.recipe-disclaimer{font-size:10px;color:#92998d;line-height:1.5;margin:0}
+.recipe-modal{max-height:85vh;overflow:auto}
+.recipe-modal h3{font-size:13px;margin:18px 0 8px}
+.recipe-modal ul,.recipe-modal ol{padding-left:22px;font-size:12px;line-height:1.8;color:#606b5b}
+.recipe-modal>p{font-size:12px;color:#788272}
+.recipe-tip{background:#f2f6ed;padding:12px;border-radius:10px;line-height:1.5}
+@media(max-width:700px){.recipe-grid{grid-template-columns:1fr}.recipes-intro{padding:17px;align-items:flex-start}.recipes-intro h2{font-size:18px}.recipe-toolbar{align-items:flex-start}.recipe-card{padding:15px}}
