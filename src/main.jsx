@@ -110,7 +110,7 @@ function foodMatches(item,ingredient){
 function recipeAmount(ingredient,servings){
  const key=normalizeFood(ingredient),n=Math.max(1,Math.min(20,Number(servings)||2));
  const amounts=[
-  [/^(oeuf|oeufs)$/,.5,'œuf'],[/^(pate|pates)$/ ,100,'g'],[/^riz$/,80,'g'],[/^semoule$/,80,'g'],[/^farine$/,60,'g'],[/^lait$/,100,'ml'],[/^creme$/,60,'ml'],[/^fromage|^chevre$/,40,'g'],[/^miel$/,10,'g'],[/^feuille de brick|^brick$/,1,'feuille'],[/^pomme de terre$/,250,'g'],[/^tomate$/,1,''],[/^oignon$/,0.5,''],[/^poulet$/,120,'g'],[/^thon$/,70,'g'],[/^steak hache$/,1,'steak'],[/^jambon$/,1,'tranche'],[/^salade$/,40,'g'],[/^carotte$/,1,''],[/^courgette$/,0.5,''],[/^champignon$/,80,'g'],[/^huile$/,10,'ml'],[/^bouillon$/,0.5,'cube']
+  [/^(oeuf|oeufs)$/,.5,'œuf'],[/^(pate|pates)$/ ,100,'g'],[/^riz$/,80,'g'],[/^semoule$/,80,'g'],[/^farine$/,60,'g'],[/^lait$/,100,'ml'],[/^creme$/,60,'ml'],[/^fromage|^chevre$/,40,'g'],[/^miel$/,10,'g'],[/^feuille de brick|^brick$/,1,'feuille'],[/^pomme de terre$/,250,'g'],[/^tomate$/,1,''],[/^oignon$/,0.5,''],[/^poulet$/,120,'g'],[/^thon$/,70,'g'],[/^steak hache$/,1,'steak'],[/^jambon$/,1,'tranche'],[/^salade$/,40,'g'],[/^carotte$/,1,''],[/^courgette$/,0.5,''],[/^champignon$/,80,'g'],[/^huile$/,10,'ml'],[/^bouillon$/,0.5,'cube'],[/^pate brisee|^pate feuilletee$/,0.25,'rouleau'],[/^pesto$/,25,'g'],[/^tomate concassee|^coulis de tomate|^sauce tomate$/,100,'g'],[/^petits pois|^mais|^pois chiches$/,60,'g'],[/^poivron$/,0.5,''],[/^concombre$/,0.25,''],[/^yaourt|^fromage blanc$/,100,'g'],[/^sucre$/,10,'g'],[/^levure$/,3,'g'],[/^huile olive|^huile$/,10,'ml'],[/^ail$/,0.5,'gousse'],[/^oignon rouge$/,0.5,''],[/^lardon|^lardons$/,60,'g'],[/^merguez$/,1,''],[/^falafel$/,3,'pièces'],[/^pain pita|^pita$/,1,'pain'],[/^pain burger|^pain a burger$/,1,'pain'],[/^wrap|^tortilla$/,1,''],[/^jambon$/,1,'tranche']
  ];
  const found=amounts.find(([re])=>re.test(key));
  if(!found)return '';
@@ -215,7 +215,7 @@ function App(){
  const [session,setSession]=useState(null),[email,setEmail]=useState(''),[otp,setOtp]=useState(''),[codeSent,setCodeSent]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const [tab,setTab]=useState('stock'),[items,setItems]=useState([]),[lists,setLists]=useState([]),[household,setHousehold]=useState(null),[loadingHousehold,setLoadingHousehold]=useState(true);
  const [name,setName]=useState(''),[qty,setQty]=useState('1'),[unit,setUnit]=useState('unité'),[place,setPlace]=useState('pantry'),[date,setDate]=useState(''),[filter,setFilter]=useState('all'),[search,setSearch]=useState('');
- const [recipeCount,setRecipeCount]=useState(8),[selectedRecipe,setSelectedRecipe]=useState(null),[recipeServings,setRecipeServings]=useState(2),
+ const [recipeCount,setRecipeCount]=useState(12),[selectedRecipe,setSelectedRecipe]=useState(null),[recipeServings,setRecipeServings]=useState(2),
  [mealPlans,setMealPlans]=useState([]),[favorites,setFavorites]=useState([]),[expenses,setExpenses]=useState([]),[movements,setMovements]=useState([]),[invites,setInvites]=useState([]),[memberCount,setMemberCount]=useState(1),
  [weekOffset,setWeekOffset]=useState(0),[planDate,setPlanDate]=useState(todayISO()),[planMeal,setPlanMeal]=useState('dinner'),[planRecipe,setPlanRecipe]=useState(''),[planServings,setPlanServings]=useState(2),
  [recipeSearch,setRecipeSearch]=useState(''),[onlyFavorites,setOnlyFavorites]=useState(false),[maxRecipeTime,setMaxRecipeTime]=useState('all'),
