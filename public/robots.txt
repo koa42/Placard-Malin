@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://koa42.github.io/Placard-Malin/sitemap.xml
