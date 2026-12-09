@@ -61,13 +61,41 @@ function App(){
  useEffect(()=>{
   if(!scanOpen)return;
   handledScanRef.current=false;
-  setScanStatus('Autorise l’accès à la caméra et place le code-barres dans le cadre.');
-  const reader=new BrowserMultiFormatReader();let active=true;
-  try{reader.decodeFromVideoDevice(undefined,videoRef.current,(result,error,controls)=>{
-   if(controls)scannerRef.current=controls;
-   if(result&&!handledScanRef.current){handledScanRef.current=true;const code=result.getText();try{controls?.stop()}catch{}setBarcode(code);lookupBarcode(code)}
-  }).catch(()=>{if(active)setScanStatus('Caméra indisponible ou autorisation refusée. Tu peux saisir le code-barres ci-dessous.')})}catch(error){setScanStatus('Impossible de démarrer la caméra. Saisis le code-barres manuellement.')}
-  return()=>{active=false;try{scannerRef.current?.stop()}catch{}try{if(typeof reader.reset==='function')reader.reset()}catch{}};
+  setScanStatus('Démarrage de la caméra arrière…');
+  const reader=new BrowserMultiFormatReader();
+  let active=true;
+  let localControls=null;
+  const video=videoRef.current;
+  if(video){video.setAttribute('autoplay','');video.setAttribute('playsinline','');video.muted=true}
+  const start=async()=>{
+   try{
+    const constraints={audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}};
+    const controls=await reader.decodeFromConstraints(constraints,video,(result,error,streamControls)=>{
+     if(streamControls){localControls=streamControls;scannerRef.current=streamControls}
+     if(result&&!handledScanRef.current){
+      handledScanRef.current=true;
+      const code=result.getText();
+      setBarcode(code);
+      setScanStatus('Code détecté : '+code+' · Recherche du produit…');
+      try{localControls?.stop()}catch{}
+      lookupBarcode(code);
+     }
+    });
+    if(!localControls)localControls=controls;
+    if(active)setScanStatus('Caméra active. Utilise la caméra arrière, rapproche le code-barres à 10–20 cm et garde-le net dans le cadre.');
+    if(video){try{await video.play()}catch{}}
+   }catch(error){
+    console.error('Scanner Placard Malin:',error);
+    if(active)setScanStatus('La caméra est ouverte mais la lecture ne démarre pas. Vérifie que le code-barres est net, bien éclairé et entièrement visible. Tu peux aussi saisir le code manuellement.');
+   }
+  };
+  start();
+  return()=>{
+   active=false;
+   try{localControls?.stop()}catch{}
+   try{scannerRef.current?.stop()}catch{}
+   try{if(typeof reader.reset==='function')reader.reset()}catch{}
+  };
  },[scanOpen]);
  async function addItem(e){e.preventDefault();if(!household||!name.trim())return;setBusy(true);const{data,error}=await supabase.from('pantry_items').insert({household_id:household.id,name:name.trim(),quantity:Number(qty)||1,unit,storage_location:place,best_before:date||null}).select().single();if(error)setNotice(error.message);else{setItems(v=>[...v,data]);setName('');setQty('1');setDate('')}setBusy(false)}
  async function removeItem(id){const{error}=await supabase.from('pantry_items').delete().eq('id',id);if(!error)setItems(v=>v.filter(x=>x.id!==id));else setNotice(error.message)}
